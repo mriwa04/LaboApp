@@ -1,0 +1,218 @@
+/**
+ * Styles pour la section Sweet Box
+ */
+
+.section {
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.05) 0%, rgba(242, 196, 206, 0.05) 100%);
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-2xl) auto;
+  max-width: 1200px;
+}
+
+/* En-tête */
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.title {
+  font-family: var(--font-playfair);
+  font-size: 2.5rem;
+  color: var(--chocolate);
+  margin-bottom: var(--spacing-md);
+}
+
+.subtitle {
+  font-family: var(--font-poppins);
+  font-size: 1rem;
+  color: #999;
+  font-weight: 300;
+}
+
+/* Grille */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+/* Cartes */
+.card {
+  background-color: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Image */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, var(--light-gold) 0%, var(--cream) 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.imageFallback {
+  position: absolute;
+  font-size: 5rem;
+  opacity: 0.2;
+}
+
+/* Contenu */
+.content {
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-playfair);
+  font-size: 1.4rem;
+  color: var(--chocolate);
+  margin-bottom: var(--spacing-md);
+  margin-top: 0;
+}
+
+.description {
+  font-family: var(--font-poppins);
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+  flex: 1;
+}
+
+/* Prix */
+.priceSection {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.price {
+  font-family: var(--font-playfair);
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.currency {
+  font-family: var(--font-poppins);
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Bouton */
+.button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  width: 100%;
+  transition: all var(--transition-base);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: var(--spacing-xl) var(--spacing-md);
+    margin: var(--spacing-xl) auto;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .imageContainer {
+    height: 200px;
+  }
+
+  .price {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: var(--spacing-lg) var(--spacing-md);
+    margin: var(--spacing-lg) auto;
+    border-radius: var(--radius-md);
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .content {
+    padding: var(--spacing-lg);
+  }
+
+  .name {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .description {
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .imageContainer {
+    height: 150px;
+  }
+
+  .price {
+    font-size: 1.5rem;
+  }
+
+  .button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.85rem;
+  }
+}
