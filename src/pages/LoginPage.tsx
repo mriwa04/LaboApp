@@ -127,7 +127,7 @@ export function LoginPage() {
             className={`${styles.submitButton} btn-primary`}
             disabled={isLoading}
           >
-            {isLoading ? '⏳ Connexion...' : '🔓 Se connecter'}
+            {isLoading ? '⏳ Connexion...' : ' Se connecter'}
           </button>
         </form>
 

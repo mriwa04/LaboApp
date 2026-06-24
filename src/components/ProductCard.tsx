@@ -5,17 +5,12 @@ import type { Produit, BadgeType } from '../types';
 import { useCart } from '../context/CartContext';
 import styles from './ProductCard.module.css';
 
-/* ════════════════════════════════════════════════════════════════════════════
-   INTERFACE
-   ════════════════════════════════════════════════════════════════════════════ */
+/*INTERFACE*/
 
 interface ProductCardProps {
   produit: Produit;  // Les informations du produit à afficher
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   DONNÉES BADGES
-   ════════════════════════════════════════════════════════════════════════════ */
 
 /**
  * Couleurs et styles des badges selon leur type
@@ -27,9 +22,6 @@ const BADGE_STYLES: Record<Exclude<BadgeType, null>, string> = {
   Promo: styles.badgePromo,
 };
 
-/* ════════════════════════════════════════════════════════════════════════════
-   COMPOSANT
-   ════════════════════════════════════════════════════════════════════════════ */
 
 /**
  * ProductCard - Affiche un produit dans une carte

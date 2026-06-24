@@ -104,7 +104,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
       if (existingItem) {
         // Le produit existe → incrémenter sa quantité
-        toast.success(`🍪 ${produit.nom} (+${quantite})`);
+        toast.success(`${produit.nom} (+${quantite})`);
         return prevItems.map((item) =>
           item.produit.id === produit.id
             ? { ...item, quantite: item.quantite + quantite }
@@ -112,7 +112,7 @@ export function CartProvider({ children }: CartProviderProps) {
         );
       } else {
         // Nouveau produit → l'ajouter
-        toast.success(`🛒 ${produit.nom} ajouté !`);
+        toast.success(` ${produit.nom} ajouté !`);
         return [...prevItems, { produit, quantite }];
       }
     });
@@ -165,7 +165,7 @@ export function CartProvider({ children }: CartProviderProps) {
    */
   function clearCart(): void {
     setItems([]);
-    toast.success('🗑️ Panier vidé');
+    toast.success('Panier vidé');
   }
 
   /* GESTION DU DRAWER */

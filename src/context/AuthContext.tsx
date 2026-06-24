@@ -86,7 +86,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       try {
         if (firebaseUser) {
-          // ✅ Utilisateur connecté
+          //  Utilisateur connecté
           setCurrentUser(firebaseUser);
 
           // Récupérer les infos supplémentaires (prénom, rôle) depuis Firestore
@@ -112,7 +112,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
             });
           }
         } else {
-          // ❌ Aucun utilisateur connecté
+          //  Aucun utilisateur connecté
           setCurrentUser(null);
           setAppUser(null);
         }
@@ -163,7 +163,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         role: 'user',
       });
 
-      toast.success('✅ Compte créé avec succès !');
+      toast.success('Compte créé avec succès !');
     } catch (error: any) {
       const message = traduireErreur(error.code);
       toast.error(message);
@@ -182,7 +182,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       setCurrentUser(userCredential.user);
-      toast.success('✅ Connexion réussie !');
+      toast.success(' Connexion réussie !');
     } catch (error: any) {
       const message = traduireErreur(error.code);
       toast.error(message);
@@ -202,16 +202,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
       await signOut(auth);
       setCurrentUser(null);
       setAppUser(null);
-      toast.success('👋 Déconnexion réussie !');
+      toast.success(' Déconnexion réussie !');
     } catch (error: any) {
       toast.error('Erreur lors de la déconnexion');
       throw error;
     }
   }
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     FOURNIR LE CONTEXTE
-     ────────────────────────────────────────────────────────────────────────── */
+  /*FOURNIR LE CONTEXTE */
 
   const value: AuthContextType = {
     currentUser,
@@ -225,9 +223,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   HOOK POUR ACCÉDER AU CONTEXTE
-   ════════════════════════════════════════════════════════════════════════════ */
+/*HOOK POUR ACCÉDER AU CONTEXTE */
 
 /**
  * Hook personnalisé pour accéder au contexte d'authentification

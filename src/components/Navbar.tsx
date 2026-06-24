@@ -1,32 +1,18 @@
-/**
- * ╔════════════════════════════════════════════════════════════════════════════╗
- * ║ BARRE DE NAVIGATION (NAVBAR)                                               ║
- * ║ En haut de la page - logo, salutation, panier et déconnexion               ║
- * ╚════════════════════════════════════════════════════════════════════════════╝
- */
+
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import styles from './Navbar.module.css';
 
-/**
- * Navbar - Barre de navigation fixe en haut
- * Affiche:
- * - Gauche: Logo "Le Labo Sucré"
- * - Centre: Salutation "Bonjour, {prenom} 👋"
- * - Droite: Icône panier avec badge + bouton déconnexion
- */
+
 export function Navbar() {
   // Hooks
   const navigate = useNavigate();
   const { appUser, logout } = useAuth();
   const { toggleCart, totalItems } = useCart();
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     DÉCONNEXION
-     ────────────────────────────────────────────────────────────────────────── */
-
+ 
   /**
    * Gère la déconnexion et redirection vers /login
    */
@@ -39,9 +25,7 @@ export function Navbar() {
     }
   }
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     RENDU
-     ────────────────────────────────────────────────────────────────────────── */
+  
 
   return (
     <nav className={styles.navbar}>
@@ -55,7 +39,7 @@ export function Navbar() {
         <div className={styles.center}>
           {appUser && (
             <span className={styles.greeting}>
-              Bonjour, {appUser.prenom} 👋
+              Bonjour, {appUser.prenom} 
             </span>
           )}
         </div>

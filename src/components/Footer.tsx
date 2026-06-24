@@ -1,21 +1,7 @@
-/**
- * ╔════════════════════════════════════════════════════════════════════════════╗
- * ║ PIED DE PAGE (FOOTER)                                                      ║
- * ║ Affiche les infos de contact et les réseaux sociaux                        ║
- * ╚════════════════════════════════════════════════════════════════════════════╝
- */
-
 
 import styles from './Footer.module.css';
 
-/**
- * Footer - Pied de page
- * Affiche:
- * - Informations sur la marque
- * - Contact (téléphone, adresse, horaires)
- * - Réseaux sociaux
- * - Copyright
- */
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
@@ -63,7 +49,7 @@ export function Footer() {
 
       {/* Copyright */}
       <div className={styles.copyright}>
-        <p>© 2025 Le Labo Sucré — Fait avec ❤️ à Casablanca</p>
+        <p>© 2025 Le Labo Sucré — Fait avec amour à Casablanca</p>
       </div>
     </footer>
   );

@@ -9,25 +9,7 @@ import type { Commande, CommandeArticle } from '../types';
 import toast from 'react-hot-toast';
 import styles from './CartDrawer.module.css';
 
-/**
- * CartDrawer - Panier latéral
- * Affiche:
- * - Les articles du panier
- * - Options pour modifier les quantités
- * - Formulaire de commande (prénom, tel, adresse, note)
- * - Bouton "Passer la commande"
- *
- * Validations avant commande:
- * - Prénom rempli
- * - Téléphone rempli
- * - Adresse remplie
- *
- * Après succès:
- * - Sauvegarder en Firestore
- * - Vider le panier
- * - Fermer le drawer
- * - Afficher modal de confirmation
- */
+
 export function CartDrawer() {
   // Contextes
   const { items, totalPrice, isOpen, closeCart, removeFromCart, updateQuantity, clearCart } = useCart();
@@ -42,9 +24,7 @@ export function CartDrawer() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     GESTION DU FORMULAIRE
-     ────────────────────────────────────────────────────────────────────────── */
+  /* GESTION DU FORMULAIRE */
 
   /**
    * Met à jour un champ du formulaire
@@ -78,9 +58,7 @@ export function CartDrawer() {
     return true;
   }
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     SOUMETTRE LA COMMANDE
-     ────────────────────────────────────────────────────────────────────────── */
+  /* SOUMETTRE LA COMMANDE*/
 
   /**
    * Crée la commande et la sauvegarde en Firestore
@@ -128,7 +106,7 @@ export function CartDrawer() {
         Votre commande a été reçue.
         Livraison prévue: 15-20 minutes
         
-        Paiement: À la livraison 💳
+        Paiement: À la livraison 
       `;
       toast.success(confirmText, { duration: 5000 });
 
@@ -151,9 +129,7 @@ export function CartDrawer() {
     }
   }
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     RENDU
-     ────────────────────────────────────────────────────────────────────────── */
+  /* RENDU */
 
   return (
     <>
@@ -169,7 +145,7 @@ export function CartDrawer() {
       <div className={`${styles.drawer} ${isOpen ? styles.open : ''}`}>
         {/* En-tête */}
         <div className={styles.header}>
-          <h2 className={styles.title}>Mon Panier 🛒</h2>
+          <h2 className={styles.title}>Mon Panier </h2>
           <button
             className={styles.closeButton}
             onClick={closeCart}
@@ -184,7 +160,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             // Panier vide
             <div className={styles.empty}>
-              <p>Votre panier est vide 🛒</p>
+              <p>Votre panier est vide </p>
             </div>
           ) : (
             <>
@@ -258,7 +234,7 @@ export function CartDrawer() {
               </div>
 
               <div className={styles.paymentNote}>
-                💳 Paiement à la livraison
+                 Paiement à la livraison
               </div>
 
               {/* Formulaire de commande */}
@@ -319,7 +295,7 @@ export function CartDrawer() {
                   className={`${styles.submitBtn} btn-primary`}
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? '⏳ Création...' : '✅ Passer la commande'}
+                  {isSubmitting ? '⏳ Création...' : ' Passer la commande'}
                 </button>
               </form>
             </>

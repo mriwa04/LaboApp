@@ -139,7 +139,7 @@ export function AdminPage() {
 
       console.log('Produit créé:', docRef.id);
 
-      toast.success(`✅ ${formData.nom} ajouté avec succès !`);
+      toast.success(` ${formData.nom} ajouté avec succès !`);
 
       // Réinitialiser le formulaire
       setFormData({
@@ -179,7 +179,7 @@ export function AdminPage() {
     try {
       const produitRef = doc(db, 'produits', id);
       await deleteDoc(produitRef);
-      toast.success(`🗑️ ${nom} supprimé`);
+      toast.success(` ${nom} supprimé`);
     } catch (error) {
       console.error('Erreur suppression:', error);
       toast.error('Erreur lors de la suppression');
@@ -209,14 +209,14 @@ export function AdminPage() {
       : produits.filter((p) => p.categorie === filterCategorie);
 
   
-      
+
 
   return (
     <div className={styles.container}>
       {/* Navbar admin */}
       <div className={styles.navbar}>
         <div className={styles.navContent}>
-          <h1 className={styles.navTitle}>🍫 Admin Panel</h1>
+          <h1 className={styles.navTitle}>Admin Panel</h1>
           <button
             className={styles.logoutBtn}
             onClick={handleLogout}
@@ -231,7 +231,7 @@ export function AdminPage() {
       <div className={styles.content}>
         {/* Formulaire d'ajout */}
         <section className={styles.addSection}>
-          <h2 className={styles.sectionTitle}>➕ Ajouter un Produit</h2>
+          <h2 className={styles.sectionTitle}> Ajouter un Produit</h2>
 
           <form onSubmit={handleSubmitForm} className={styles.form}>
             <div className={styles.formGrid}>
@@ -367,7 +367,7 @@ export function AdminPage() {
               className={`${styles.submitBtn} btn-primary`}
               disabled={isSubmitting}
             >
-              {isSubmitting ? '⏳ Ajout...' : '✅ Ajouter le produit'}
+              {isSubmitting ? '⏳ Ajout...' : ' Ajouter le produit'}
             </button>
           </form>
         </section>

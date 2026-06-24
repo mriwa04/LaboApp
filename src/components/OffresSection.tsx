@@ -1,16 +1,9 @@
 
 import styles from './OffresSection.module.css';
 
-/**
- * OffresSection - Affiche les offres spéciales
- * Les offres sont des promotions à temps limité
- * 
- * 6 offres prédéfinies
- */
+
 export function OffresSection() {
-  /* ════════════════════════════════════════════════════════════════════════════
-     DONNÉES DES OFFRES
-     ════════════════════════════════════════════════════════════════════════════ */
+  /* DONNÉES DES OFFRES */
 
   interface Offre {
     id: string;
@@ -85,9 +78,7 @@ export function OffresSection() {
     },
   ];
 
-  /* ──────────────────────────────────────────────────────────────────────────
-     RENDU
-     ────────────────────────────────────────────────────────────────────────── */
+  /* */
 
   return (
     <section className={styles.section}>

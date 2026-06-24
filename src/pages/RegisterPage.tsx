@@ -78,7 +78,7 @@ export function RegisterPage() {
       // Donc on attend juste et on redirige
 
       setTimeout(() => {
-        toast.success('✅ Bienvenue dans Le Labo Sucré !');
+        toast.success(' Bienvenue dans Le Labo Sucré !');
         navigate('/menu');
       }, 500);
     } catch (error: any) {
@@ -192,7 +192,7 @@ export function RegisterPage() {
             className={`${styles.submitButton} btn-primary`}
             disabled={isLoading}
           >
-            {isLoading ? '⏳ Création...' : '✅ Créer mon compte'}
+            {isLoading ? '⏳ Création...' : 'Créer mon compte'}
           </button>
         </form>
 

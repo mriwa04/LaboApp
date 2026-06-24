@@ -172,7 +172,7 @@ export function PairingsSection() {
                 className={`${styles.button} btn-primary`}
                 onClick={() => handleAddPairing(pairing)}
               >
-                🤝 Ajouter le Pairing
+                 Ajouter le Pairing
               </button>
             </div>
           );
